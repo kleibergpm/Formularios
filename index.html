@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Formulario Multipágina</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+
+<div class="page active" id="page1">
+  <h3>Datos Personales</h3>
+  Nombre: <input id="nombre"><br>
+  Cédula: <input id="cedula"><br>
+  Edad: <input id="edad"><br>
+  <button onclick="next()">Siguiente</button>
+</div>
+
+
+<div class="page" id="page2">
+  <h3>Familiares</h3>
+  Nombre: <input id="famNombre">
+  Parentesco: <input id="famParentesco">
+  Edad: <input id="famEdad">
+  <button onclick="addFamiliar()">Agregar</button>
+
+  <ul id="listaFamiliares"></ul>
+
+  <button onclick="prev()">Atrás</button>
+  <button onclick="next()">Siguiente</button>
+</div>
+
+
+<div class="page" id="page3">
+  <h3>Condiciones</h3>
+  Enfermedad: <input id="enfermedad">
+  Tiempo: <input id="tiempo">
+  <button onclick="addCondicion()">Agregar</button>
+
+  <ul id="listaCondiciones"></ul>
+
+  <button onclick="prev()">Atrás</button>
+  <button onclick="next()">Siguiente</button>
+</div>
+
+
+<div class="page" id="page4">
+  <h3>Internamientos</h3>
+  Fecha: <input type="date" id="fecha">
+  Centro: <input id="centro">
+  Diagnóstico: <input id="diagnostico">
+  <button onclick="addInternamiento()">Agregar</button>
+
+  <ul id="listaInternamientos"></ul>
+
+  <button onclick="prev()">Atrás</button>
+  <button onclick="save()">Grabar</button>
+</div>
+
+<div class="page" id="page5">
+  <h3>Todos los registros</h3>
+  <div id="listaRegistros"></div>
+
+  <button onclick="prev()">Atrás</button>
+</div>
+
+<script src="app.js" defer></script>
+
+</body>
+</html>

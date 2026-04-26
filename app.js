@@ -2,6 +2,7 @@ let currentPage = 1;
 
 let registros = [];
 
+//arreglo para guardar datos temporalmente
 let data = {
   persona: {},
   familiares: [],
@@ -9,12 +10,12 @@ let data = {
   internamientos: []
 };
 
-// ===== NAVEGACIÓN =====
+// pagina de navegacion
 function showPage(n) {
   document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
   document.getElementById("page" + n).classList.add("active");
 
-  // Mostrar registros automáticamente en página 5
+  // Mostrar registros automaticamente en pagina 
   if (n === 5) {
     verRegistros();
   }
@@ -34,7 +35,7 @@ function prev() {
   }
 }
 
-// ===== FAMILIARES =====
+// Informacion de los familiares
 function addFamiliar() {
   let f = {
     nombre: document.getElementById("famNombre").value,
@@ -48,7 +49,7 @@ function addFamiliar() {
     `<li>${f.nombre} - ${f.parentesco} - ${f.edad}</li>`;
 }
 
-// ===== CONDICIONES =====
+//= Informacion de las condiciones de salud
 function addCondicion() {
   let c = {
     enfermedad: document.getElementById("enfermedad").value,
@@ -61,7 +62,7 @@ function addCondicion() {
     `<li>${c.enfermedad} (${c.tiempo})</li>`;
 }
 
-// ===== INTERNAMIENTOS =====
+// Fechas y centros de internamiento
 function addInternamiento() {
   let i = {
     fecha: document.getElementById("fecha").value,
@@ -75,7 +76,7 @@ function addInternamiento() {
     `<li>${i.fecha} - ${i.centro}</li>`;
 }
 
-// ===== GUARDAR =====
+//guardar en memoria y mostrar registros
 function save() {
   data.persona = {
     nombre: document.getElementById("nombre").value,
@@ -94,7 +95,7 @@ function save() {
 
 }
 
-// ===== MOSTRAR REGISTROS =====
+// Mostrar todos los registros guardados en memoria
 function verRegistros() {
   let contenedor = document.getElementById("listaRegistros");
 
@@ -132,7 +133,7 @@ function verRegistros() {
   });
 }
 
-// ===== RESET =====
+// resetear formulario y datos temporales
 function resetForm() {
   data = {
     persona: {},
